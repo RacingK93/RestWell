@@ -6,7 +6,7 @@ Windows 桌面休息提醒工具。设置工作倒计时，到期后在每个显
 
 ## 使用
 
-发给朋友推荐使用 `dist/RestWell-1.0.0-win-x64.exe`：只发送这一个文件，双击即可运行，不需要安装 .NET 或附带 DLL。
+推荐使用单文件版本 `dist/RestWell-1.0.0-win-x64.exe`，双击即可运行，无需安装 .NET 或附带 DLL 文件。
 单文件版本首次运行会将内部运行时组件释放到用户临时目录，因此首次启动可能稍慢。
 
 也可运行 `dist/RestWell-win-x64/RestWell.exe`，或解压 `dist/RestWell-win-x64.zip` 后运行。
