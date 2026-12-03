@@ -6,10 +6,11 @@ Windows 桌面休息提醒工具。设置工作倒计时，到期后在每个显
 
 ## 使用
 
-推荐使用单文件版本 `dist/RestWell-1.0.0-win-x64.exe`，双击即可运行，无需安装 .NET 或附带 DLL 文件。
+从 [最新 Release](https://github.com/RacingK93/RestWell/releases/latest) 下载 **RestWell-1.0.0-win-x64.exe**，双击即可运行，无需安装 .NET 或附带 DLL 文件。
+也可[直接下载 v1.0.0 单文件 EXE](https://github.com/RacingK93/RestWell/releases/download/v1.0.0/RestWell-1.0.0-win-x64.exe)。
 单文件版本首次运行会将内部运行时组件释放到用户临时目录，因此首次启动可能稍慢。
 
-也可运行 `dist/RestWell-win-x64/RestWell.exe`，或解压 `dist/RestWell-win-x64.zip` 后运行。
+自行构建后，也可运行 `dist/RestWell-win-x64/RestWell.exe`，或解压 `dist/RestWell-win-x64.zip` 后运行。
 文件夹/ZIP 版本同样自带 .NET 运行时，需要保留整个解压文件夹。
 这两个版本适用于 Windows 10/11 x64，不支持 Windows 7/8 或 macOS。
 
@@ -37,7 +38,17 @@ Windows 桌面休息提醒工具。设置工作倒计时，到期后在每个显
 技术：C# / .NET 10 LTS / WPF / Windows Forms NotifyIcon / Win32 多屏定位。
 无第三方 NuGet 依赖，无服务器或数据库。Windows 10/11 x64 桌面环境。
 
-安装 .NET 10 SDK 后，在项目根目录运行：
+安装 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 后，克隆项目并生成单文件 EXE：
+
+```powershell
+git clone https://github.com/RacingK93/RestWell.git
+cd RestWell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Publish-PortableExe.ps1
+```
+
+输出为 `dist/RestWell-1.0.0-win-x64.exe`。`dist` 是构建产物目录，不包含在源码仓库中。
+
+其他开发命令（在项目根目录执行）：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/Build.ps1
