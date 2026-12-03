@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RestWell.Core/RestWell.Core.csproj" />
+    <Project Path="src/RestWell.App/RestWell.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RestWell.Core.Tests/RestWell.Core.Tests.csproj" />
+  </Folder>
+</Solution>

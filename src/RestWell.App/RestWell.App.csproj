@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>RestWell</AssemblyName>
+    <RootNamespace>RestWell</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\RestWell.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Description>A gentle reminder to rest, stretch and drink water.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RestWell.Core\RestWell.Core.csproj" />
+    <Resource Include="Assets\RestWell.ico" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+</Project>

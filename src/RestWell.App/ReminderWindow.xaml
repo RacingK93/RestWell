@@ -1,0 +1,38 @@
+<Window x:Class="RestWell.ReminderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RestWell · 休息提醒" WindowStyle="None" ResizeMode="NoResize" Topmost="True"
+        ShowInTaskbar="False" WindowStartupLocation="Manual" Icon="Assets/RestWell.ico">
+  <Window.InputBindings><KeyBinding Key="Escape" Command="{Binding EndReminderCommand}" /></Window.InputBindings>
+  <Grid>
+    <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#E8EFDE" Offset="0" /><GradientStop Color="#F6F4E9" Offset="0.56" /><GradientStop Color="#DDEBDF" Offset="1" /></LinearGradientBrush></Grid.Background>
+    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Ellipse Width="600" Height="600" Fill="#DDE8D1" Opacity="0.45" Canvas.Left="-250" Canvas.Top="-260" />
+      <Ellipse Width="360" Height="360" Stroke="#CADBBE" StrokeThickness="1" Opacity="0.65" Canvas.Left="-90" Canvas.Top="-100" />
+    </Canvas>
+    <TextBlock Text="RestWell / 给自己一点留白" FontSize="15" Foreground="#57735D" Margin="42,30,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+    <Button Content="结束提醒 · Esc" Command="{Binding EndReminderCommand}" Background="#DCE6D3" Foreground="#49664C" Padding="17,10" Margin="0,24,32,0" HorizontalAlignment="Right" VerticalAlignment="Top" AutomationProperties.AutomationId="DismissReminderButton" />
+    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="45,90,45,70">
+      <StackPanel Width="900" HorizontalAlignment="Center">
+        <Border Width="90" Height="90" CornerRadius="30" Background="#D9E6CC" HorizontalAlignment="Center" Margin="0,0,0,30">
+          <Viewbox Margin="24"><Canvas Width="32" Height="32">
+            <Path Stroke="#397456" StrokeThickness="2" StrokeLineJoin="Round" Data="M 8,8 L 24,8 L 22,28 L 10,28 Z M 11,14 Q 16,11 22,15 M 15,1 L 14,5 M 21,1 L 20,5" />
+          </Canvas></Viewbox>
+        </Border>
+        <TextBlock Text="{Binding RestStatus}" FontSize="14" Foreground="#608265" HorizontalAlignment="Center" Margin="0,0,0,20" />
+        <TextBlock Text="该休息一下了。" FontSize="66" FontWeight="Light" HorizontalAlignment="Center" Foreground="#244D3E" AutomationProperties.AutomationId="ReminderHeadline" />
+        <TextBlock Text="请劳逸结合，合理安排工作时间" FontSize="26" Foreground="#42644E" HorizontalAlignment="Center" Margin="0,24,0,10" />
+        <TextBlock Text="定时休息，定时喝水" FontSize="26" Foreground="#42644E" HorizontalAlignment="Center" />
+        <TextBlock Text="{Binding RestHint}" FontSize="16" Foreground="#73866D" HorizontalAlignment="Center" Margin="0,22,0,0" />
+        <Border HorizontalAlignment="Center" CornerRadius="20" Background="#80FFFFFF" Padding="42,19" Margin="0,35,0,30">
+          <StackPanel><TextBlock Text="{Binding RestCountdownCaption}" FontSize="12" Foreground="#73866D" HorizontalAlignment="Center" /><TextBlock Text="{Binding RestTimerText}" FontSize="44" FontFamily="Segoe UI" FontWeight="Light" HorizontalAlignment="Center" Margin="0,4,0,0" AutomationProperties.AutomationId="RestCountdownText" /></StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button Content="{Binding RestNextLabel}" Command="{Binding NextRoundCommand}" Style="{StaticResource PrimaryButton}" Padding="27,13" AutomationProperties.AutomationId="NextRoundButton" />
+          <Button Content="结束本次提醒" Command="{Binding EndReminderCommand}" Background="Transparent" Foreground="#597251" Margin="16,0,0,0" Padding="23,13" />
+        </StackPanel>
+      </StackPanel>
+    </Viewbox>
+    <TextBlock Text="让眼睛望向远处，让身体离开座椅，让水杯不再空着。" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20,0,20,30" FontSize="13" Foreground="#7B8E75" TextAlignment="Center" TextWrapping="Wrap" />
+  </Grid>
+</Window>
