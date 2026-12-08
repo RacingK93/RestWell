@@ -8,7 +8,7 @@
     <RootNamespace>RestWell</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\RestWell.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Description>A gentle reminder to rest, stretch and drink water.</Description>
   </PropertyGroup>
   <ItemGroup>

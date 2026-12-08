@@ -6,6 +6,7 @@ public sealed class UserSettings
     public int FocusSeconds { get; set; }
     public int RestMinutes { get; set; } = 5;
     public bool AutoRepeat { get; set; }
+    public bool StartReminderEnabled { get; set; } = true;
 
     public bool IsValid() => FocusMinutes is >= 0 and <= 1440
         && FocusSeconds is >= 0 and <= 59

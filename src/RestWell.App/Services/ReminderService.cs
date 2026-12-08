@@ -1,6 +1,5 @@
 using System.Windows.Threading;
 using Microsoft.Win32;
-using RestWell.Core;
 using RestWell.ViewModels;
 using Screen = System.Windows.Forms.Screen;
 
@@ -8,22 +7,20 @@ namespace RestWell.Services;
 
 public sealed class ReminderService : IDisposable
 {
-    private readonly CountdownEngine _engine;
     private readonly MainViewModel _viewModel;
     private readonly Dispatcher _dispatcher;
     private readonly List<ReminderWindow> _windows = [];
     private bool _disposed;
 
-    public ReminderService(CountdownEngine engine, MainViewModel viewModel, Dispatcher dispatcher)
+    public ReminderService(MainViewModel viewModel, Dispatcher dispatcher)
     {
-        _engine = engine;
         _viewModel = viewModel;
         _dispatcher = dispatcher;
-        engine.Changed += OnChanged;
+        viewModel.PropertyChanged += OnChanged;
         SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
     }
 
-    private bool ShouldShow => _engine.State is SessionState.Resting or SessionState.RestCompleted;
+    private bool ShouldShow => _viewModel.IsReminder;
 
     private void OnChanged(object? sender, EventArgs e)
     {
@@ -44,7 +41,7 @@ public sealed class ReminderService : IDisposable
         foreach (var screen in Screen.AllScreens.OrderBy(s => s.Primary))
         {
             var window = new ReminderWindow(screen) { DataContext = _viewModel };
-            window.DismissRequested += (_, _) => _engine.Stop();
+            window.DismissRequested += (_, _) => _viewModel.EndReminderCommand.Execute(null);
             _windows.Add(window);
             window.Show();
         }
@@ -65,7 +62,7 @@ public sealed class ReminderService : IDisposable
     public void Dispose()
     {
         _disposed = true;
-        _engine.Changed -= OnChanged;
+        _viewModel.PropertyChanged -= OnChanged;
         SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
         CloseAll();
     }

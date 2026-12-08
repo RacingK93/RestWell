@@ -11,7 +11,7 @@
       <Ellipse Width="360" Height="360" Stroke="#CADBBE" StrokeThickness="1" Opacity="0.65" Canvas.Left="-90" Canvas.Top="-100" />
     </Canvas>
     <TextBlock Text="RestWell / 给自己一点留白" FontSize="15" Foreground="#57735D" Margin="42,30,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
-    <Button Content="结束提醒 · Esc" Command="{Binding EndReminderCommand}" Background="#DCE6D3" Foreground="#49664C" Padding="17,10" Margin="0,24,32,0" HorizontalAlignment="Right" VerticalAlignment="Top" AutomationProperties.AutomationId="DismissReminderButton" />
+    <Button Content="{Binding DismissReminderShortcut}" Command="{Binding EndReminderCommand}" Background="#DCE6D3" Foreground="#49664C" Padding="17,10" Margin="0,24,32,0" HorizontalAlignment="Right" VerticalAlignment="Top" AutomationProperties.AutomationId="DismissReminderButton" />
     <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="45,90,45,70">
       <StackPanel Width="900" HorizontalAlignment="Center">
         <Border Width="90" Height="90" CornerRadius="30" Background="#D9E6CC" HorizontalAlignment="Center" Margin="0,0,0,30">
@@ -20,16 +20,16 @@
           </Canvas></Viewbox>
         </Border>
         <TextBlock Text="{Binding RestStatus}" FontSize="14" Foreground="#608265" HorizontalAlignment="Center" Margin="0,0,0,20" />
-        <TextBlock Text="该休息一下了。" FontSize="66" FontWeight="Light" HorizontalAlignment="Center" Foreground="#244D3E" AutomationProperties.AutomationId="ReminderHeadline" />
-        <TextBlock Text="请劳逸结合，合理安排工作时间" FontSize="26" Foreground="#42644E" HorizontalAlignment="Center" Margin="0,24,0,10" />
-        <TextBlock Text="定时休息，定时喝水" FontSize="26" Foreground="#42644E" HorizontalAlignment="Center" />
+        <TextBlock Text="{Binding ReminderHeadline}" FontSize="66" FontWeight="Light" HorizontalAlignment="Center" Foreground="#244D3E" AutomationProperties.AutomationId="ReminderHeadline" />
+        <TextBlock Text="{Binding ReminderSubtitle}" FontSize="26" Foreground="#42644E" HorizontalAlignment="Center" Margin="0,24,0,10" />
+        <TextBlock Text="{Binding ReminderDetail}" FontSize="26" Foreground="#42644E" HorizontalAlignment="Center" />
         <TextBlock Text="{Binding RestHint}" FontSize="16" Foreground="#73866D" HorizontalAlignment="Center" Margin="0,22,0,0" />
-        <Border HorizontalAlignment="Center" CornerRadius="20" Background="#80FFFFFF" Padding="42,19" Margin="0,35,0,30">
+        <Border Visibility="{Binding IsRestReminder, Converter={StaticResource BoolVisibility}}" HorizontalAlignment="Center" CornerRadius="20" Background="#80FFFFFF" Padding="42,19" Margin="0,35,0,30">
           <StackPanel><TextBlock Text="{Binding RestCountdownCaption}" FontSize="12" Foreground="#73866D" HorizontalAlignment="Center" /><TextBlock Text="{Binding RestTimerText}" FontSize="44" FontFamily="Segoe UI" FontWeight="Light" HorizontalAlignment="Center" Margin="0,4,0,0" AutomationProperties.AutomationId="RestCountdownText" /></StackPanel>
         </Border>
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,26,0,0">
           <Button Content="{Binding RestNextLabel}" Command="{Binding NextRoundCommand}" Style="{StaticResource PrimaryButton}" Padding="27,13" AutomationProperties.AutomationId="NextRoundButton" />
-          <Button Content="结束本次提醒" Command="{Binding EndReminderCommand}" Background="Transparent" Foreground="#597251" Margin="16,0,0,0" Padding="23,13" />
+          <Button Content="{Binding DismissReminderLabel}" Command="{Binding EndReminderCommand}" Background="Transparent" Foreground="#597251" Margin="16,0,0,0" Padding="23,13" />
         </StackPanel>
       </StackPanel>
     </Viewbox>

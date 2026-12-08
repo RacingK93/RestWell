@@ -7,5 +7,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
     & $DotNet run --project tests/RestWell.Core.Tests -c $Configuration --no-build
     if ($LASTEXITCODE -ne 0) { throw 'Countdown checks failed.' }
+    & $DotNet run --project tests/RestWell.App.Tests -c $Configuration --no-build
+    if ($LASTEXITCODE -ne 0) { throw 'Application checks failed.' }
 }
 finally { Pop-Location }

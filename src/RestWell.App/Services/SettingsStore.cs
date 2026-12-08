@@ -7,7 +7,14 @@ namespace RestWell.Services;
 public sealed class SettingsStore
 {
     public static string DataDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RestWell");
-    private readonly string _path = Path.Combine(DataDirectory, "settings.json");
+    private readonly string _directory;
+    private readonly string _path;
+
+    public SettingsStore(string? directory = null)
+    {
+        _directory = directory ?? DataDirectory;
+        _path = Path.Combine(_directory, "settings.json");
+    }
 
     public UserSettings Load()
     {
@@ -28,7 +35,7 @@ public sealed class SettingsStore
         if (!settings.IsValid()) return false;
         try
         {
-            Directory.CreateDirectory(DataDirectory);
+            Directory.CreateDirectory(_directory);
             var temporary = _path + ".tmp";
             File.WriteAllText(temporary, JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true }));
             File.Move(temporary, _path, true);

@@ -5,5 +5,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/RestWell.Core.Tests/RestWell.Core.Tests.csproj" />
+    <Project Path="tests/RestWell.App.Tests/RestWell.App.Tests.csproj" />
   </Folder>
 </Solution>

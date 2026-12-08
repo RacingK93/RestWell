@@ -16,6 +16,6 @@ try {
     Copy-Item -LiteralPath (Join-Path $output 'RestWell.exe') -Destination $destination -Force
     $digest = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash.ToLowerInvariant()
     Set-Content -LiteralPath ($destination + '.sha256') -Value ($digest + '  ' + $filename) -Encoding Ascii
-    Write-Output ('Send this file: ' + $destination)
+    Write-Output ('Portable EXE: ' + $destination)
 }
 finally { Pop-Location }

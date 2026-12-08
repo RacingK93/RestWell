@@ -38,6 +38,7 @@ public sealed class CountdownEngine(IElapsedClock clock)
     private TimeSpan _pausedRemaining;
     private bool _sessionLocked;
 
+    public bool IsSessionLocked => _sessionLocked;
     public SessionState State { get; private set; }
     public SessionOptions Options { get; private set; } = new(TimeSpan.FromMinutes(25), TimeSpan.FromMinutes(5), false);
     public event EventHandler? Changed;

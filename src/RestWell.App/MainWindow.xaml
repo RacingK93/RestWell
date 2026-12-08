@@ -77,6 +77,13 @@
               <CheckBox IsChecked="{Binding AutoRepeat}" Margin="0,21,0,0" FontSize="12" Content="休息结束后，自动开始下一轮" AutomationProperties.AutomationId="AutoRepeatCheckBox" />
             </StackPanel>
           </Border>
+          <Border Background="White" CornerRadius="18" Padding="20,16" Margin="0,16,0,0" BorderBrush="{StaticResource Line}" BorderThickness="1">
+            <StackPanel>
+              <CheckBox IsChecked="{Binding StartReminderEnabled}" Content="忘记开启时提醒我" FontSize="13" AutomationProperties.AutomationId="StartReminderCheckBox" />
+              <TextBlock Text="{Binding StartReminderDescription}" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,9,0,0" TextWrapping="Wrap" />
+              <TextBlock Text="仅应用运行期间检查，关闭提醒后 5 分钟再提醒。" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,5,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
           <Border Background="#F0EBDD" CornerRadius="18" Padding="20,17" Margin="0,16,0,0">
             <StackPanel><TextBlock Text="休息，是专注的一部分。" FontWeight="SemiBold" FontSize="13" /><TextBlock Text="时间到了，会在所有屏幕显示提醒。&#10;放下手头的事，给眼睛和身体充充电。" FontSize="11" Foreground="#81745C" LineHeight="20" Margin="0,7,0,0" /></StackPanel>
           </Border>

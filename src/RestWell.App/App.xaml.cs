@@ -19,6 +19,7 @@ public partial class App : Application
     private RegisteredWaitHandle? _openRegistration;
     private DispatcherTimer? _timer;
     private CountdownEngine? _engine;
+    private StartReminderMonitor? _startReminder;
     private MainViewModel? _viewModel;
     private MainWindow? _window;
     private TrayService? _tray;
@@ -34,11 +35,15 @@ public partial class App : Application
         if (!_ownsMutex) { _openEvent.Set(); Shutdown(); return; }
 
         DispatcherUnhandledException += OnUnhandledException;
-        _engine = new(new SystemElapsedClock());
-        _viewModel = new(_engine, new SettingsStore());
+        var clock = new SystemElapsedClock();
+        _engine = new(clock);
+        _startReminder = new(clock);
+        _engine.Changed += (_, _) => _startReminder.Update(_engine.State, _engine.IsSessionLocked);
+        _viewModel = new(_engine, new SettingsStore(), _startReminder);
         _window = new() { DataContext = _viewModel };
         MainWindow = _window;
-        _reminders = new(_engine, _viewModel, Dispatcher);
+        _reminders = new(_viewModel, Dispatcher);
+        _viewModel.OpenSettingsRequested += (_, _) => _window.Restore();
         _tray = new(_engine, _viewModel, Dispatcher, ShowMainWindow, ExitApplication);
         _window.HiddenToTray += (_, _) => _tray.ShowBackgroundHint();
         _openRegistration = ThreadPool.RegisterWaitForSingleObject(_openEvent, (_, _) => Dispatcher.BeginInvoke(ShowMainWindow), null, Timeout.Infinite, false);

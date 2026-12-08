@@ -3,6 +3,118 @@ using RestWell.Core;
 // Deliberately dependency-free: a fake clock makes long sleep / lock scenarios instant.
 var tests = new (string Name, Action Run)[]
 {
+    ("Idle reminder appears at five minutes, never earlier", () =>
+    {
+        var clock = new FakeClock();
+        var reminder = new StartReminderMonitor(clock);
+        clock.Advance(299.999);
+        reminder.Update(SessionState.Idle, false);
+        Equal(false, reminder.IsVisible);
+        clock.Advance(0.001);
+        reminder.Update(SessionState.Idle, false);
+        Equal(true, reminder.IsVisible);
+    }),
+    ("An open reminder does not repeatedly create notifications", () =>
+    {
+        var clock = new FakeClock();
+        var reminder = new StartReminderMonitor(clock);
+        var notifications = 0;
+        reminder.Changed += (_, _) => notifications++;
+        clock.Advance(300);
+        reminder.Update(SessionState.Idle, false);
+        clock.Advance(3600);
+        reminder.Update(SessionState.Idle, false);
+        Equal(1, notifications);
+    }),
+    ("Dismiss and Escape defer the next reminder by five minutes", () =>
+    {
+        var clock = new FakeClock();
+        var reminder = new StartReminderMonitor(clock);
+        clock.Advance(300);
+        reminder.Update(SessionState.Idle, false);
+        reminder.Dismiss();
+        Equal(false, reminder.IsVisible);
+        clock.Advance(299);
+        reminder.Update(SessionState.Idle, false);
+        Equal(false, reminder.IsVisible);
+        clock.Advance(1);
+        reminder.Update(SessionState.Idle, false);
+        Equal(true, reminder.IsVisible);
+    }),
+    ("Focus and every rest state suppress start reminders", () =>
+    {
+        foreach (var state in new[] { SessionState.Focusing, SessionState.ReminderPending, SessionState.Resting, SessionState.RestCompleted })
+        {
+            var clock = new FakeClock();
+            var reminder = new StartReminderMonitor(clock);
+            clock.Advance(900);
+            reminder.Update(state, false);
+            Equal(false, reminder.IsVisible);
+            clock.Advance(900);
+            reminder.Update(state, false);
+            Equal(false, reminder.IsVisible);
+        }
+    }),
+    ("Stopping focus starts a fresh five-minute grace period", () =>
+    {
+        var clock = new FakeClock();
+        var reminder = new StartReminderMonitor(clock);
+        reminder.Update(SessionState.Focusing, false);
+        clock.Advance(1800);
+        reminder.Update(SessionState.Idle, false);
+        Equal(false, reminder.IsVisible);
+        clock.Advance(300);
+        reminder.Update(SessionState.Idle, false);
+        Equal(true, reminder.IsVisible);
+    }),
+    ("A forgotten pause is also detected after five minutes", () =>
+    {
+        var clock = new FakeClock();
+        var reminder = new StartReminderMonitor(clock);
+        reminder.Update(SessionState.Focusing, false);
+        clock.Advance(100);
+        reminder.Update(SessionState.Paused, false);
+        clock.Advance(299);
+        reminder.Update(SessionState.Paused, false);
+        Equal(false, reminder.IsVisible);
+        clock.Advance(1);
+        reminder.Update(SessionState.Paused, false);
+        Equal(true, reminder.IsVisible);
+        reminder.Update(SessionState.Focusing, false);
+        Equal(false, reminder.IsVisible);
+    }),
+    ("Lock screen suppresses overdue reminders until unlock", () =>
+    {
+        var clock = new FakeClock();
+        var reminder = new StartReminderMonitor(clock);
+        clock.Advance(600);
+        reminder.Update(SessionState.Idle, true);
+        Equal(false, reminder.IsVisible);
+        reminder.Update(SessionState.Idle, false);
+        Equal(true, reminder.IsVisible);
+        reminder.Update(SessionState.Idle, true);
+        Equal(false, reminder.IsVisible);
+        reminder.Update(SessionState.Idle, false);
+        Equal(true, reminder.IsVisible);
+    }),
+    ("Disable closes the reminder; re-enable starts a new five-minute period", () =>
+    {
+        var clock = new FakeClock();
+        var reminder = new StartReminderMonitor(clock);
+        clock.Advance(300);
+        reminder.Update(SessionState.Idle, false);
+        reminder.Enabled = false;
+        Equal(false, reminder.IsVisible);
+        clock.Advance(3600);
+        reminder.Update(SessionState.Idle, false);
+        Equal(false, reminder.IsVisible);
+        reminder.Enabled = true;
+        reminder.Update(SessionState.Idle, false);
+        Equal(false, reminder.IsVisible);
+        clock.Advance(300);
+        reminder.Update(SessionState.Idle, false);
+        Equal(true, reminder.IsVisible);
+    }),
     ("A fresh session is idle", () =>
     {
         var timer = new CountdownEngine(new FakeClock());
