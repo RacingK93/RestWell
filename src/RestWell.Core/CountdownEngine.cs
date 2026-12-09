@@ -40,7 +40,7 @@ public sealed class CountdownEngine(IElapsedClock clock)
 
     public bool IsSessionLocked => _sessionLocked;
     public SessionState State { get; private set; }
-    public SessionOptions Options { get; private set; } = new(TimeSpan.FromMinutes(25), TimeSpan.FromMinutes(5), false);
+    public SessionOptions Options { get; private set; } = new(TimeSpan.FromMinutes(30), TimeSpan.FromMinutes(5), false);
     public event EventHandler? Changed;
 
     public TimeSpan Remaining => State switch

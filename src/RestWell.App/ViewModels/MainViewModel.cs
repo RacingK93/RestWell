@@ -34,7 +34,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         StartCommand = new RelayCommand(Start, () => IsIdle);
         PauseCommand = new RelayCommand(() => { if (IsPaused) engine.Resume(); else engine.Pause(); }, () => IsWorking);
         CancelCommand = new RelayCommand(() => { engine.Stop(); Message = "本轮已结束，准备好后可以重新开始。"; }, () => !IsIdle);
-        PresetCommand = new RelayCommand(value => { FocusMinutes = value?.ToString() ?? "25"; FocusSeconds = "0"; Message = "已选择专注时长，准备好就开始吧。"; }, _ => IsIdle);
+        PresetCommand = new RelayCommand(value => { FocusMinutes = value?.ToString() ?? "30"; FocusSeconds = "0"; Message = "已选择专注时长，准备好就开始吧。"; }, _ => IsIdle);
         NextRoundCommand = new RelayCommand(() =>
         {
             if (!IsStartReminder) { engine.StartNextRound(); return; }

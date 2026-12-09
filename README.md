@@ -7,14 +7,14 @@ Windows 桌面休息提醒工具。设置工作倒计时，到期后在每个显
 ## 使用
 
 从 [最新 Release](https://github.com/RacingK93/RestWell/releases/latest) 下载 Assets 中的单文件 EXE，双击即可运行，无需安装 .NET 或附带 DLL 文件。
-也可[直接下载 v1.1.0 单文件 EXE](https://github.com/RacingK93/RestWell/releases/download/v1.1.0/RestWell-1.1.0-win-x64.exe)。
+也可[直接下载 v1.1.1 单文件 EXE](https://github.com/RacingK93/RestWell/releases/download/v1.1.1/RestWell-1.1.1-win-x64.exe)。
 单文件版本首次运行会将内部运行时组件释放到用户临时目录，因此首次启动可能稍慢。
 
 自行构建后，也可运行 `dist/RestWell-win-x64/RestWell.exe`，或解压 `dist/RestWell-win-x64.zip` 后运行。
 文件夹/ZIP 版本同样自带 .NET 运行时，需要保留整个解压文件夹。
 这两个版本适用于 Windows 10/11 x64，不支持 Windows 7/8 或 macOS。
 
-- 25 / 45 / 60 分钟预设，也支持自定义分钟、秒数。
+- 30 / 40 / 50 分钟预设；首次使用默认 30 分钟，已保存的自定义时长保持不变，也支持自定义分钟、秒数。
 - 暂停、继续、结束本轮；休息时长 1–180 分钟。
 - 全屏提醒覆盖所有显示器，支持混合 DPI；Esc、Alt+F4 或页面按钮结束所有屏幕上的提醒。
 - 默认手动开始下一轮，可选自动循环。提前开始下一轮会结束当前休息。
@@ -52,7 +52,7 @@ cd RestWell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Publish-PortableExe.ps1
 ```
 
-输出为 `dist/RestWell-1.1.0-win-x64.exe`。`dist` 是构建产物目录，不包含在源码仓库中。
+输出为 `dist/RestWell-1.1.1-win-x64.exe`。`dist` 是构建产物目录，不包含在源码仓库中。
 
 其他开发命令（在项目根目录执行）：
 

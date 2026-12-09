@@ -59,9 +59,9 @@
               <TextBlock Text="小段专注，也能积累大进步。" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,7,0,20" />
               <TextBlock Text="专注时长" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10" />
               <UniformGrid Columns="3" Margin="-3,0,-3,16">
-                <Button Content="25 分钟" Command="{Binding PresetCommand}" CommandParameter="25" Padding="6,10" Margin="3,0" Background="White" FontSize="12" />
-                <Button Content="45 分钟" Command="{Binding PresetCommand}" CommandParameter="45" Padding="6,10" Margin="3,0" Background="White" FontSize="12" />
-                <Button Content="60 分钟" Command="{Binding PresetCommand}" CommandParameter="60" Padding="6,10" Margin="3,0" Background="White" FontSize="12" />
+                <Button Content="30 分钟" Command="{Binding PresetCommand}" CommandParameter="30" Padding="6,10" Margin="3,0" Background="White" FontSize="12" />
+                <Button Content="40 分钟" Command="{Binding PresetCommand}" CommandParameter="40" Padding="6,10" Margin="3,0" Background="White" FontSize="12" />
+                <Button Content="50 分钟" Command="{Binding PresetCommand}" CommandParameter="50" Padding="6,10" Margin="3,0" Background="White" FontSize="12" />
               </UniformGrid>
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="18" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>

@@ -2,7 +2,7 @@ namespace RestWell.Models;
 
 public sealed class UserSettings
 {
-    public int FocusMinutes { get; set; } = 25;
+    public int FocusMinutes { get; set; } = 30;
     public int FocusSeconds { get; set; }
     public int RestMinutes { get; set; } = 5;
     public bool AutoRepeat { get; set; }
